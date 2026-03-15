@@ -1,13 +1,19 @@
 import MiniReact from "../../miniReact";
 
 function Counter() {
-    let c = 0;
+    const [count, setCount] = MiniReact.useState(0);
+    MiniReact.useEffect(() => {
+        console.log("Effect ran. Count:", count);
+    }, [count]);
+
     return (
         <div>
-            Counter : {c}&nbsp;
-            <button>+</button>
+            <h1>Count: {count}</h1>
+            <button onClick={() => setCount(count + 1)}>
+                Increment
+            </button>
         </div>
-    )
+    );
 }
 
 export default Counter;
